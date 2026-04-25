@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.DoctorMapper">
+    <select id="findByUserId" resultType="com.ez.medical.entity.Doctor">
+        SELECT * FROM doctor WHERE user_id = #{userId}
+    </select>
+    <select id="findById" resultType="com.ez.medical.entity.Doctor">
+        SELECT d.*, u.name FROM doctor d 
+        LEFT JOIN user u ON d.user_id = u.id 
+        WHERE d.id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Doctor">
+        SELECT d.*, u.name FROM doctor d 
+        LEFT JOIN user u ON d.user_id = u.id 
+    </select>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM doctor WHERE status = 1
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Doctor" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO doctor (user_id, department_id, department, title, specialty, description, status, online_status, create_time, update_time)
+        VALUES (#{userId}, #{departmentId}, #{department}, #{title}, #{specialty}, #{description}, #{status}, #{onlineStatus}, #{createTime}, #{updateTime})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Doctor">
+        UPDATE doctor SET
+            department_id = #{departmentId},
+            department = #{department},
+            title = #{title},
+            specialty = #{specialty},
+            description = #{description},
+            status = #{status},
+            online_status = #{onlineStatus},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM doctor WHERE id = #{id}
+    </delete>
+    <select id="countByDepartment" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM doctor WHERE department = #{department}
+    </select>
+    <select id="countGroupByDepartment" resultType="java.util.Map">
+        SELECT department as name, COUNT(*) as value
+        FROM doctor
+        WHERE department IS NOT NULL AND department != ''
+        GROUP BY department
+    </select>
+</mapper>

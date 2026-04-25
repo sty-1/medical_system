@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.ScheduleMapper">
+    <select id="findById" resultType="com.ez.medical.entity.Schedule">
+        SELECT * FROM schedule WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Schedule">
+        SELECT * FROM schedule ORDER BY schedule_date, time_slot
+    </select>
+    <select id="findByDoctorId" resultType="com.ez.medical.entity.Schedule">
+        SELECT * FROM schedule WHERE doctor_id = #{doctorId} ORDER BY schedule_date, time_slot
+    </select>
+    <select id="findByDoctorIdAndDateRange" resultType="com.ez.medical.entity.Schedule">
+        SELECT * FROM schedule
+        WHERE doctor_id = #{doctorId}
+          AND schedule_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY schedule_date, time_slot
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Schedule" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO schedule (doctor_id, schedule_date, time_slot, total_slots, used_slots, status)
+        VALUES (#{doctorId}, #{scheduleDate}, #{timeSlot}, #{totalSlots}, #{usedSlots}, #{status})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Schedule">
+        UPDATE schedule SET
+            schedule_date = #{scheduleDate},
+            time_slot = #{timeSlot},
+            total_slots = #{totalSlots},
+            used_slots = #{usedSlots},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM schedule WHERE id = #{id}
+    </delete>
+</mapper>

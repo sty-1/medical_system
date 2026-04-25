@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.MedicalRecordMapper">
+    <select id="findById" resultType="com.ez.medical.entity.MedicalRecord">
+        SELECT * FROM medical_record WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.MedicalRecord">
+        SELECT * FROM medical_record ORDER BY create_time DESC
+    </select>
+    <select id="findByPatientId" resultType="com.ez.medical.entity.MedicalRecord">
+        SELECT * FROM medical_record WHERE patient_id = #{patientId} ORDER BY create_time DESC
+    </select>
+    <select id="findByDoctorId" resultType="com.ez.medical.entity.MedicalRecord">
+        SELECT * FROM medical_record WHERE doctor_id = #{doctorId} ORDER BY create_time DESC
+    </select>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM medical_record
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.MedicalRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO medical_record (patient_id, doctor_id, appointment_id, chief_complaint, present_illness, past_history, physical_exam, diagnosis, treatment, advice, status, create_time, update_time)
+        VALUES (#{patientId}, #{doctorId}, #{appointmentId}, #{chiefComplaint}, #{presentIllness}, #{pastHistory}, #{physicalExam}, #{diagnosis}, #{treatment}, #{advice}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.MedicalRecord">
+        UPDATE medical_record SET
+            chief_complaint = #{chiefComplaint},
+            present_illness = #{presentIllness},
+            past_history = #{pastHistory},
+            physical_exam = #{physicalExam},
+            diagnosis = #{diagnosis},
+            treatment = #{treatment},
+            advice = #{advice},
+            status = #{status},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM medical_record WHERE id = #{id}
+    </delete>
+    <select id="countByDate" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM medical_record WHERE create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+</mapper>

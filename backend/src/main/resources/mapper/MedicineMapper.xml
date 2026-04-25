@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.MedicineMapper">
+    <select id="findById" resultType="com.ez.medical.entity.Medicine">
+        SELECT * FROM medicine WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Medicine">
+        SELECT * FROM medicine ORDER BY id DESC
+    </select>
+    <select id="search" resultType="com.ez.medical.entity.Medicine">
+        SELECT * FROM medicine
+        WHERE name LIKE CONCAT('%', #{keyword}, '%')
+           OR code LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY id DESC
+    </select>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM medicine
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Medicine" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO medicine (code, name, image, specification, unit, price, stock, warning_stock, type, supplier, expiry_date, status)
+        VALUES (#{code}, #{name}, #{image}, #{specification}, #{unit}, #{price}, #{stock}, #{warningStock}, #{type}, #{supplier}, #{expiryDate}, #{status})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Medicine">
+        UPDATE medicine SET
+            code = #{code},
+            name = #{name},
+            image = #{image},
+            specification = #{specification},
+            unit = #{unit},
+            price = #{price},
+            stock = #{stock},
+            warning_stock = #{warningStock},
+            type = #{type},
+            supplier = #{supplier},
+            expiry_date = #{expiryDate},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+    <update id="updateStock">
+        UPDATE medicine SET stock = #{stock} WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM medicine WHERE id = #{id}
+    </delete>
+    <select id="countGroupByType" resultType="java.util.Map">
+        SELECT type as name, COUNT(*) as value FROM medicine WHERE type IS NOT NULL AND type != '' GROUP BY type
+    </select>
+    <select id="findLowStock" resultType="java.util.Map">
+        SELECT name, stock, warning_stock as warningStock FROM medicine WHERE stock &lt;= warning_stock AND status = 1 ORDER BY stock ASC
+    </select>
+</mapper>

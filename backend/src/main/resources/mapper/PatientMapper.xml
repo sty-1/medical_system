@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.PatientMapper">
+    <select id="findByUserId" resultType="com.ez.medical.entity.Patient">
+        SELECT p.*, u.name, u.phone FROM patient p 
+        LEFT JOIN user u ON p.user_id = u.id 
+        WHERE p.user_id = #{userId}
+    </select>
+    <select id="findById" resultType="com.ez.medical.entity.Patient">
+        SELECT p.*, u.name, u.phone FROM patient p 
+        LEFT JOIN user u ON p.user_id = u.id 
+        WHERE p.id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Patient">
+        SELECT p.*, u.name, u.phone FROM patient p 
+        LEFT JOIN user u ON p.user_id = u.id 
+        ORDER BY p.create_time DESC
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Patient" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO patient (user_id, id_card, age, gender, address, emergency_contact, emergency_phone, create_time, update_time)
+        VALUES (#{userId}, #{idCard}, #{age}, #{gender}, #{address}, #{emergencyContact}, #{emergencyPhone}, #{createTime}, #{updateTime})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Patient">
+        UPDATE patient SET
+            id_card = #{idCard},
+            age = #{age},
+            gender = #{gender},
+            address = #{address},
+            emergency_contact = #{emergencyContact},
+            emergency_phone = #{emergencyPhone},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM patient WHERE id = #{id}
+    </delete>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM patient
+    </select>
+    <select id="countGroupByGender" resultType="java.util.Map">
+        SELECT gender as name, COUNT(*) as value FROM patient WHERE gender IS NOT NULL AND gender != '' GROUP BY gender
+    </select>
+</mapper>

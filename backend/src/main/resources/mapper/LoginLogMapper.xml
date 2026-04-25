@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.LoginLogMapper">
+    <insert id="insert" parameterType="com.ez.medical.entity.LoginLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO login_log (user_id, username, ip, device, status, login_time)
+        VALUES (#{userId}, #{username}, #{ip}, #{device}, #{status}, #{loginTime})
+    </insert>
+    <select id="findByUserId" resultType="com.ez.medical.entity.LoginLog">
+        SELECT * FROM login_log
+        WHERE user_id = #{userId}
+        ORDER BY login_time DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

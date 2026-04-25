@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.ConsultationMessageMapper">
+    <select id="findByConsultationId" resultType="com.ez.medical.entity.ConsultationMessage">
+        SELECT * FROM consultation_message WHERE consultation_id = #{consultationId} ORDER BY create_time ASC
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.ConsultationMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation_message (consultation_id, sender_id, sender_role, message_type, content, create_time)
+        VALUES (#{consultationId}, #{senderId}, #{senderRole}, #{messageType}, #{content}, #{createTime})
+    </insert>
+    <delete id="deleteById">
+        DELETE FROM consultation_message WHERE id = #{id}
+    </delete>
+</mapper>
