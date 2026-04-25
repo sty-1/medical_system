@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.UserMapper">
+    <select id="findByUsername" resultType="com.ez.medical.entity.User">
+        SELECT * FROM user WHERE username = #{username}
+    </select>
+    <select id="findById" resultType="com.ez.medical.entity.User">
+        SELECT * FROM user WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.User">
+        SELECT * FROM user ORDER BY create_time DESC
+    </select>
+    <select id="findByRole" resultType="com.ez.medical.entity.User">
+        SELECT * FROM user WHERE role = #{role} ORDER BY create_time DESC
+    </select>
+    <select id="countByRole" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user WHERE role = #{role}
+    </select>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, name, phone, email, role, status, id_card, hospital_id)
+        VALUES (#{username}, #{password}, #{name}, #{phone}, #{email}, #{role}, #{status}, #{idCard}, #{hospitalId})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.User">
+        UPDATE user SET
+            name = #{name},
+            phone = #{phone},
+            email = #{email},
+            avatar = #{avatar},
+            status = #{status},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    <update id="updatePassword">
+        UPDATE user SET password = #{password}, update_time = NOW() WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
+    <select id="countByRoleAndDate" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user WHERE role = #{role} AND create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+    <select id="countAllByDate" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user WHERE create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+</mapper>

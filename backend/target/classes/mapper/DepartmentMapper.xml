@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.DepartmentMapper">
+    <select id="findById" resultType="com.ez.medical.entity.Department">
+        SELECT * FROM department WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Department">
+        SELECT * FROM department ORDER BY sort_order, id
+    </select>
+    <select id="findByParentId" resultType="com.ez.medical.entity.Department">
+        SELECT * FROM department WHERE parent_id = #{parentId} ORDER BY sort_order, id
+    </select>
+    <select id="countByParentId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM department WHERE parent_id = #{parentId}
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Department" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO department (name, parent_id, description, image, sort_order, status)
+        VALUES (#{name}, #{parentId}, #{description}, #{image}, #{sortOrder}, #{status})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Department">
+        UPDATE department SET
+            name = #{name},
+            parent_id = #{parentId},
+            description = #{description},
+            image = #{image},
+            sort_order = #{sortOrder},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM department WHERE id = #{id}
+    </delete>
+</mapper>

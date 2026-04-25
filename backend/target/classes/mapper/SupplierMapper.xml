@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.SupplierMapper">
+    <resultMap id="BaseResultMap" type="com.ez.medical.entity.Supplier">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="address" property="address" />
+        <result column="latitude" property="latitude" />
+        <result column="longitude" property="longitude" />
+        <result column="contact" property="contact" />
+        <result column="phone" property="phone" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM supplier WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM supplier ORDER BY id DESC
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        SELECT * FROM supplier
+        WHERE name LIKE CONCAT('%', #{keyword}, '%')
+           OR address LIKE CONCAT('%', #{keyword}, '%')
+           OR contact LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.ez.medical.entity.Supplier" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO supplier (name, address, latitude, longitude, contact, phone, status, create_time, update_time)
+        VALUES (#{name}, #{address}, #{latitude}, #{longitude}, #{contact}, #{phone}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.ez.medical.entity.Supplier">
+        UPDATE supplier
+        SET name = #{name},
+            address = #{address},
+            latitude = #{latitude},
+            longitude = #{longitude},
+            contact = #{contact},
+            phone = #{phone},
+            status = #{status},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM supplier WHERE id = #{id}
+    </delete>
+</mapper>

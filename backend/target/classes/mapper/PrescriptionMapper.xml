@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ez.medical.mapper.PrescriptionMapper">
+    <select id="findById" resultType="com.ez.medical.entity.Prescription">
+        SELECT * FROM prescription WHERE id = #{id}
+    </select>
+    <select id="findAll" resultType="com.ez.medical.entity.Prescription">
+        SELECT * FROM prescription ORDER BY create_time DESC
+    </select>
+    <select id="findByPatientId" resultType="com.ez.medical.entity.Prescription">
+        SELECT * FROM prescription WHERE patient_id = #{patientId} ORDER BY create_time DESC
+    </select>
+    <select id="findByDoctorId" resultType="com.ez.medical.entity.Prescription">
+        SELECT * FROM prescription WHERE doctor_id = #{doctorId} ORDER BY create_time DESC
+    </select>
+    <select id="findByStatus" resultType="com.ez.medical.entity.Prescription">
+        SELECT * FROM prescription WHERE status = #{status} ORDER BY create_time DESC
+    </select>
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM prescription
+    </select>
+    <insert id="insert" parameterType="com.ez.medical.entity.Prescription" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO prescription (prescription_no, patient_id, doctor_id, diagnosis, medicines, `usage`, remark, status, review_status)
+        VALUES (#{prescriptionNo}, #{patientId}, #{doctorId}, #{diagnosis}, #{medicines}, #{usage}, #{remark}, #{status}, #{reviewStatus})
+    </insert>
+    <update id="update" parameterType="com.ez.medical.entity.Prescription">
+        UPDATE prescription SET
+            diagnosis = #{diagnosis},
+            medicines = #{medicines},
+            `usage` = #{usage},
+            remark = #{remark},
+            status = #{status},
+            review_status = #{reviewStatus},
+            review_remark = #{reviewRemark},
+            reviewer_id = #{reviewerId},
+            review_time = #{reviewTime}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM prescription WHERE id = #{id}
+    </delete>
+    <select id="countByDate" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM prescription WHERE create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+    <select id="countByStatusAndDate" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM prescription WHERE review_status = #{status} AND create_time BETWEEN #{startDate} AND #{endDate}
+    </select>
+    <select id="countByStatus" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM prescription WHERE review_status = #{status}
+    </select>
+</mapper>

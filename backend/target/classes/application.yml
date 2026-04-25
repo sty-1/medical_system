@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: medical-system
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/medical_system?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ez.medical.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT配置
+jwt:
+  secret: medical-system-secret-key-2024
+  expiration: 86400000
+
+# 文件上传路径配置
+upload:
+  path: ./uploads
+  base-url: /uploads
+
+# AI问诊配置
+ai:
+  # AI服务提供商: openai, azure, anthropic, qianwen(阿里云通义千问), xunfei(讯飞星火), ernie(百度文心一言), zhipu(智谱AI)
+  provider: zhipu
+  # API密钥
+  api-key: ${AI_API_KEY:d7b30bde749748f995af0875844a573e.ooXOvwaAi5KGKASM}
+  # API地址(智谱AI开放平台)
+  api-url: ${AI_API_URL:}
+  # 模型名称: glm-5.1(智谱GLM-5.1), glm-4(智谱GLM-4), glm-4-flash(智谱GLM-4-Flash)
+  model: ${AI_MODEL:glm-4.5}
+  # 温度参数(0-1)
+  temperature: 0.7
+  # 最大Token数
+  max-tokens: 2048
